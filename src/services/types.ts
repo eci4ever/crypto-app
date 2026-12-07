@@ -7,7 +7,7 @@ export interface CoinMarket {
   market_cap: number
   market_cap_rank: number
   total_volume: number
-  price_change_percentage_24h: number
+  price_change_percentage_24h: number | null
   sparkline_in_7d: { price: number[] } | null
 }
 
@@ -24,7 +24,7 @@ export interface CoinDetail {
     total_volume: Record<string, number>
     high_24h: Record<string, number>
     low_24h: Record<string, number>
-    price_change_percentage_24h: number
+    price_change_percentage_24h: number | null
     circulating_supply: number
     total_supply: number | null
     ath: Record<string, number>

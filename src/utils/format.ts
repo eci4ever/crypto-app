@@ -28,7 +28,8 @@ export function formatCompact(value: number): string {
   }).format(value)
 }
 
-export function formatPercent(value: number): string {
+export function formatPercent(value: number | null | undefined): string {
+  if (value == null || !Number.isFinite(value)) return '—'
   const sign = value > 0 ? '+' : ''
   return `${sign}${value.toFixed(2)}%`
 }
@@ -37,6 +38,7 @@ export function formatNumber(value: number): string {
   return value.toLocaleString('en-US', { maximumFractionDigits: 2 })
 }
 
-export function percentColor(value: number): string {
+export function percentColor(value: number | null | undefined): string {
+  if (value == null || !Number.isFinite(value)) return 'text-slate-400'
   return value >= 0 ? 'text-emerald-400' : 'text-red-400'
 }

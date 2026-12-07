@@ -65,7 +65,11 @@ export default function CoinTable({ coins, currency }: CoinTableProps) {
                 </td>
                 <td className="hidden px-4 py-3 sm:table-cell">
                   {spark.length > 1 ? (
-                    <Sparkline data={spark} positive={coin.price_change_percentage_24h >= 0} />
+                    <Sparkline
+                      data={spark}
+                      positive={coin.price_change_percentage_24h == null || !Number.isFinite(coin.price_change_percentage_24h)
+                        ? null : coin.price_change_percentage_24h >= 0}
+                    />
                   ) : (
                     <span className="text-slate-600">—</span>
                   )}
