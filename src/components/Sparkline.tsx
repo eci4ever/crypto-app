@@ -1,6 +1,6 @@
 interface SparklineProps {
   data: number[]
-  positive: boolean
+  positive: boolean | null
 }
 
 export function Sparkline({ data, positive }: SparklineProps) {
@@ -26,7 +26,7 @@ export function Sparkline({ data, positive }: SparklineProps) {
       <polyline
         points={points}
         fill="none"
-        stroke={positive ? '#34d399' : '#f87171'}
+        stroke={positive === null ? '#94a3b8' : positive ? '#34d399' : '#f87171'}
         strokeWidth="1.5"
         strokeLinejoin="round"
         strokeLinecap="round"

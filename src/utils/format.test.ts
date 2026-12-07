@@ -32,6 +32,12 @@ describe('formatPrice', () => {
 })
 
 describe('formatPercent', () => {
+  it.each([null, undefined, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
+    'shows unavailable instead of crashing or inventing a zero for %s', (value) => {
+      expect(formatPercent(value)).toBe('—')
+    },
+  )
+
   it('prefixes positive values with a plus', () => {
     expect(formatPercent(2.5)).toBe('+2.50%')
   })
@@ -69,6 +75,12 @@ describe('formatNumber', () => {
 })
 
 describe('percentColor', () => {
+  it.each([null, undefined, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
+    'uses a neutral color for unavailable data: %s', (value) => {
+      expect(percentColor(value)).toBe('text-slate-400')
+    },
+  )
+
   it('is green for non-negative', () => {
     expect(percentColor(0)).toContain('emerald')
     expect(percentColor(5)).toContain('emerald')

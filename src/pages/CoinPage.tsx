@@ -98,7 +98,8 @@ export default function CoinPage() {
           {chartQuery.data?.prices && (
             <PriceChart
               prices={chartQuery.data.prices}
-              color={change >= 0 ? '#34d399' : '#f87171'}
+              color={change == null || !Number.isFinite(change)
+                ? '#94a3b8' : change >= 0 ? '#34d399' : '#f87171'}
             />
           )}
         </div>
